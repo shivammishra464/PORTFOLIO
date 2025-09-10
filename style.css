@@ -1,3 +1,10 @@
+*{
+    font-family: 'Courier New', Courier, monospace;
+}
+html {
+    scroll-behavior: smooth;
+}
+
 #art {
     /* ...existing styles... */
     animation: moveArt 3s linear infinite alternate;
@@ -21,7 +28,6 @@ h1{
     font-size:100px;
     margin-top: 200px;
     word-spacing :1px;
-    font-family: 'Times New Roman', Times, serif;
 
 }
 #btn{
@@ -101,7 +107,7 @@ h1{
     grid-column-start: 5;
     grid-row-start: 2;
     font-size: 20px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Times New Roman', Times, serif;
 }
 #image{
    grid-column: span 2 / span 2;
@@ -112,12 +118,6 @@ h1{
 #art{
     border: 5px solid white;
     border-radius: 100px;
-}
-#art:hover{
-    transform: scale3d(1.1, 1.1, 1);
-    transition: ease-in 0.7s;
-    transition: ease-out 0.9s;
-    cursor: progress;
 }
 #project{
     margin-top: 200px;
@@ -202,41 +202,143 @@ h1{
     transition: ease-out 0.9s;
     cursor: progress;
 }
-@keyframes moveImage {
-    0% {
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(60px);
-    }
-}
-
-#art,
 #Graphics {
     animation: moveImage 4s linear infinite alternate;
 }
-#contact-buttons {
-    margin-top: 30px;
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section {
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards;
+    animation-delay: 0.2s;
+}
+
+/* Show section when in viewport */
+.section.visible {
+    opacity: 1;
+    animation-play-state: running;
+}
+
+/* Responsive styles */
+@media (max-width: 900px) {
+    h1 {
+        font-size: 60px;
+        margin-top: 100px;
+    }
+    #about {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        margin-top: 100px;
+    }
+    #heading, #para, #image {
+        grid-column: auto;
+        grid-row: auto;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    #art, #Graphics {
+        width: auto;
+        height: auto;
+    }
+    #nav {
+        font-size: 13px;
+        gap: 20px;
+        padding: 10px;
+    }
+    #btn {
+        font-size: 22px;
+        padding: 8px 20px;
+    }
+    #project, #contact {
+        margin-top: 100px;
+        padding: 10px;
+    }
+    .parent {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+    .div1, .div2, .div3, .div4, .div5, .div6, .div7, .div8, .div9 {
+        grid-column: auto;
+        grid-row: auto;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 36px;
+        margin-top: 60px;
+    }
+    #nav {
+        font-size: 11px;
+        gap: 10px;
+        padding: 5px;
+    }
+    #btn {
+        font-size: 16px;
+        padding: 6px 12px;
+    }
+    #art, #Graphics {
+        width: 80px;
+        height: 80px;
+    }
+    #about, .parent {
+        margin-top: 40px;
+        padding: 5px;
+    }
+    #project, #contact {
+        margin-top: 40px;
+        padding: 5px;
+    }
+}
+
+#contact-logos {
     display: flex;
+    gap: 24px;
     justify-content: center;
-    gap: 30px;
+    align-items: center;
+    margin-top: 24px;
+    flex-wrap: wrap;
 }
 
-.contact-btn {
-    background: #222;
-    color: #fff;
-    padding: 15px 30px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-size: 22px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    transition: background 0.3s, color 0.3s, transform 0.3s;
+.contact-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
     border: 2px solid #fff;
+    background: #222;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    object-fit: cover;
+    padding: 8px;
 }
 
-.contact-btn:hover {
-    background: #fff;
-    color: #222;
-    transform: scale(1.1);
-    border-color: #ff0044;
+.contact-link:hover .contact-logo {
+    transform: scale(1.12);
+    box-shadow: 0 4px 16px rgba(0,123,255,0.18);
+    border-color: #0077b5; /* LinkedIn blue, change as needed */
+}
+
+/* Responsive for mobile */
+@media (max-width: 600px) {
+    #contact-logos {
+        gap: 16px;
+    }
+    .contact-logo {
+        width: 40px;
+        height: 40px;
+        padding: 4px;
+    }
 }
